@@ -73,6 +73,9 @@ public class SmokeTest implements FabricClientGameTest {
 			cases.addAll(com.smeshariki.mod.client.SmokeManagement.cases());
 			cases.addAll(com.smeshariki.behavior.client.SmokeBehavior.cases());
 			cases.addAll(com.smeshariki.level.client.SmokeLevel.cases());
+			// ванильные меню со строками модов: «Загрузчик» в главном меню, «Уровни» в меню паузы (MenuRow)
+			cases.add(new Case("vanilla.title", mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.TitleScreen())));
+			cases.add(new Case("vanilla.pause", mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true))));
 			// (ширина окна, высота окна, масштаб GUI, язык): 960x720 при масштабе 3 даёт минимальный GUI 320x240
 			Object[][] passes = {{960, 720, 3, "ru_ru"}, {854, 480, 2, "ru_ru"}, {960, 720, 3, "en_us"}};
 			AtomicReference<String> info = new AtomicReference<>();
